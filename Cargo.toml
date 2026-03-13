@@ -1,0 +1,23 @@
+[package]
+name = "bevy_interactive_cubes"
+version = "0.1.0"
+edition = "2021"
+authors = ["Developer"]
+description = "A 3D interactive scene with Bevy featuring clickable and hoverable cubes"
+
+[dependencies]
+# Bevy game engine - core framework for our 3D application
+bevy = { version = "0.14", features = ["dynamic_linking"] }
+
+# bevy_mod_picking - provides 3D mouse interaction (clicking, hovering)
+# Version 0.20 is compatible with Bevy 0.14 and includes built-in raycast backend
+bevy_mod_picking = "0.20"
+
+# Random number generation for random colors
+rand = "0.8"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
